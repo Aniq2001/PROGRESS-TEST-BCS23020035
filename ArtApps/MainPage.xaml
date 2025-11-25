@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ArtApps.MainPage"
+             BackgroundColor="#121212">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, *" Padding="20,10">
+
+            <!-- 1. Top Header -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" Padding="0,20">
+                <!-- FIXED: Used "&lt;" instead of "<" -->
+                <Label Text="&lt;" TextColor="Gray" FontSize="24" HorizontalOptions="Start" VerticalOptions="Center"/>
+
+                <Label Text="Profile" TextColor="Gray" HorizontalOptions="Center" VerticalOptions="Center"/>
+                <Label Text="..." TextColor="Gray" FontSize="24" HorizontalOptions="End" VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- 2. Profile Section -->
+            <VerticalStackLayout Grid.Row="1" Spacing="5" HorizontalOptions="Center">
+                <Border Stroke="#D4AF37"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 50,50,50,50"
+                        HeightRequest="100"
+                        WidthRequest="100"
+                        HorizontalOptions="Center">
+                    <!-- IMAGE: vincent.jpg -->
+                    <Image Source="vincent.jpg"
+                           Aspect="AspectFill"
+                           HeightRequest="100"
+                           WidthRequest="100"/>
+                </Border>
+
+                <Label Text="Vincent van Gogh"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       FontFamily="Serif"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,0"/>
+
+                <Label Text="Dutch, 1853 - 1890"
+                       FontSize="14"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- 3. Bio Section -->
+            <VerticalStackLayout Grid.Row="2" Padding="0,15">
+                <Label x:Name="BioLabel"
+                       Text="Was a Dutch Post-Impressionist painter who is among the most famous and influential figures in the history of Western art. In just over a decade, he created about 2,100 artworks."
+                       TextColor="LightGray"
+                       FontSize="14"
+                       MaxLines="2"
+                       LineBreakMode="TailTruncation"
+                       HorizontalTextAlignment="Center"/>
+
+                <Label x:Name="ReadMoreLabel"
+                       Text="Read More"
+                       TextColor="#D4AF37"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       Margin="0,5,0,0">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnReadMoreTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
+
+            <!-- 4. Stats Grid -->
+            <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*" Padding="0,20">
+                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                    <Label Text="$7.5m" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="Record" TextColor="Gray" FontSize="12" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                    <Label Text="$3.5m" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="Average" TextColor="Gray" FontSize="12" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                    <Label Text="+598%" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="General" TextColor="Gray" FontSize="12" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                    <Label Text="12" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="Items" TextColor="Gray" FontSize="12" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- 5. Gallery Section -->
+            <VerticalStackLayout Grid.Row="4" Spacing="10">
+                <Label Text="Other Van Gogh Works" TextColor="White" FontSize="18" FontAttributes="Bold"/>
+
+                <CollectionView x:Name="WorksCollection"
+                                SelectionMode="None"
+                                HeightRequest="400">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout Spacing="5">
+                                <Frame CornerRadius="15" Padding="0" IsClippedToBounds="True" HasShadow="False" HeightRequest="180">
+                                    <Image Source="{Binding ImageUrl}" Aspect="AspectFill"/>
+                                </Frame>
+                                <Label Text="{Binding Title}" TextColor="White" FontSize="14" FontAttributes="Bold" LineBreakMode="TailTruncation"/>
+                                <Label Text="{Binding Price}" TextColor="Gray" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>
